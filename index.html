@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kl55cyn 擊掌基地</title>
+<meta name="claude:search" content="A dreamy personal homepage called kl55cyn where two hands drawn from thousands of fine light particles, one large and one small, float in a dark aurora night and give each other a high five. Tap anywhere and the hands draw back, strike, scatter into sparks at the moment of contact and gently reassemble, with a soft bloom and a counter. It has a two-player mode and an optional soft sound. Minimal editorial layout with large thin type, like a design-award particle website, made for phones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400&family=Noto+Sans+TC:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#06060b;--ink:#f4efe9;--mute:#9a93a8;--gold:#f6d3a1;--rose:#f5a3c4;--line:rgba(244,239,233,.14);--f:"Outfit","Noto Sans TC",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,.stage:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+.pad{padding-inline:max(22px,calc((100% - 1180px)/2))}
+.hero{position:relative;height:100svh;min-height:600px;max-height:940px;overflow:hidden;isolation:isolate}
+.aura{position:absolute;inset:-20%;z-index:-2;background:
+ radial-gradient(38% 30% at 38% 44%,rgba(214,150,92,.20),transparent 70%),
+ radial-gradient(34% 28% at 63% 48%,rgba(196,96,170,.20),transparent 70%),
+ radial-gradient(60% 40% at 50% 100%,rgba(70,60,160,.22),transparent 70%);filter:blur(30px);animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(3%,-2%,0) scale(1.06)}}
+.grain{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.stage{position:absolute;inset:0;z-index:1;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+nav{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;justify-content:space-between;align-items:center;padding-top:18px;pointer-events:none}
+.logo{font-weight:300;font-size:19px;letter-spacing:.02em}
+.logo b{font-weight:400;background:linear-gradient(90deg,var(--gold),var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tools{display:flex;gap:4px;pointer-events:auto}
+.tools button{min-height:44px;padding:0 12px;font-size:14px;color:var(--mute);transition:color .3s}
+.tools button[aria-pressed=true]{color:var(--ink)}
+.tools button[aria-pressed=true]::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:7px;vertical-align:2px;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.foot{position:absolute;left:0;right:0;bottom:0;z-index:4;padding-bottom:max(26px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end;gap:18px;pointer-events:none}
+h1{margin:0;font-weight:200;font-size:clamp(36px,9vw,52px);line-height:1.05;letter-spacing:-.01em}
+.hint{margin:10px 0 0;color:var(--mute);font-size:14px}
+.score{text-align:right}
+.score b{display:block;font-weight:200;font-size:clamp(36px,9vw,52px);line-height:1;font-variant-numeric:tabular-nums}
+.score span{color:var(--mute);font-size:13px}
+.hi{position:absolute;z-index:2;left:50%;top:30%;transform:translate(-50%,0);pointer-events:none;font-weight:200;font-size:clamp(30px,8vw,44px);white-space:nowrap;background:linear-gradient(90deg,#fff1dc,var(--gold) 40%,var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0}
+.hi.on{animation:hi 1.5s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes hi{0%{opacity:0;filter:blur(8px);transform:translate(-50%,14px)}22%{opacity:1;filter:blur(0)}70%{opacity:1}100%{opacity:0;filter:blur(4px);transform:translate(-50%,-16px)}}
+.msg{position:absolute;z-index:4;left:0;right:0;bottom:calc(max(26px,env(safe-area-inset-bottom)) + 108px);text-align:center;color:var(--gold);font-size:14px;min-height:1.4em;pointer-events:none;transition:opacity .6s}
+section{padding-block:clamp(64px,12vw,120px);border-top:1px solid var(--line)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;align-items:end}
+.big5{font-weight:200;font-size:clamp(96px,26vw,220px);line-height:.85;letter-spacing:-.04em;background:linear-gradient(100deg,var(--gold),#fff 45%,var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-weight:300;font-size:clamp(28px,5.5vw,40px);line-height:1.1;margin:0 0 14px}
+section p{margin:0;max-width:30em;color:var(--mute);font-size:17px}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px;margin-top:34px}
+.trio div{border-top:1px solid var(--line);padding-top:16px;color:var(--mute)}
+.trio b{display:block;color:var(--ink);font-weight:400;font-size:18px;margin-bottom:4px}
+footer{padding-block:26px 34px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--mute);font-size:13px}
+@media (prefers-reduced-motion:reduce){.aura{animation:none}.hi.on{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="aura"></div>
+  <div class="stage" id="stage" role="button" tabindex="0" aria-label="點一下擊掌"><canvas id="cv"></canvas></div>
+  <div class="hi" id="hi">High 5</div>
+  <div class="grain"></div>
+  <nav class="pad">
+    <div class="logo">kl<b>55</b>cyn</div>
+    <div class="tools"><button id="duo" aria-pressed="false">兩人</button><button id="snd" aria-pressed="false">聲音</button></div>
+  </nav>
+  <p class="msg" id="msg" aria-live="polite"></p>
+  <div class="foot pad">
+    <div><h1>一大一小，<br>啪。</h1><p class="hint">點一下任何地方擊掌</p></div>
+    <div class="score"><b id="cnt">0</b><span>次擊掌・最高連擊 <span id="best">0</span></span></div>
+  </div>
+</div>
+
+<section class="pad why">
+  <div class="big5">5+5</div>
+  <div><h2>為什麼叫 55</h2><p>一隻手五根手指，兩隻手碰在一起，就是一個 high five。KL 和 CYN 中間放著 55，代表每次見面都先擊個掌。</p></div>
+</section>
+<section class="pad">
+  <h2>兩個人一起玩</h2>
+  <div class="trio">
+    <div><b>打開「兩人」</b>畫面分成左右兩半，左邊是 KL，右邊是 CYN。</div>
+    <div><b>各點自己那邊</b>先點的那隻手會微微抬起，等對方。</div>
+    <div><b>一秒內對上</b>兩邊都點到就是完美擊掌，光會散得特別多。</div>
+  </div>
+</section>
+<footer class="pad"><span>kl55cyn</span><span>拍滿 55 下有驚喜</span></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const cv=$('cv'),g=cv.getContext('2d'),stage=$('stage'),msg=$('msg'),hiEl=$('hi');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T=Math.PI*2,clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t;
+const ease={inQ:t=>t*t,outC:t=>1-(1-t)**3,inC:t=>t*t*t,ioC:t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2,outE:t=>t>=1?1:1-2**(-10*t)};
+
+/* soft round sprites, one per tint */
+function sprite(r,gg,b){const c=document.createElement('canvas');c.width=c.height=64;c._rgb=[r,gg,b];const x=c.getContext('2d'),q=x.createRadialGradient(32,32,0,32,32,32);
+  q.addColorStop(0,`rgba(${Math.min(255,r+40)},${Math.min(255,gg+40)},${Math.min(255,b+40)},1)`);q.addColorStop(.16,`rgba(${r},${gg},${b},.85)`);q.addColorStop(.42,`rgba(${r},${gg},${b},.18)`);q.addColorStop(1,`rgba(${r},${gg},${b},0)`);
+  x.fillStyle=q;x.fillRect(0,0,64,64);return c}
+const tint={kl:[sprite(255,236,210),sprite(250,214,160),sprite(236,176,112),sprite(214,140,92)],
+  cyn:[sprite(255,226,240),sprite(246,170,206),sprite(214,128,196),sprite(166,120,230)],
+  dust:sprite(170,150,230),spark:[sprite(255,244,226),sprite(250,206,150),sprite(246,160,200)]};
+
+/* hand as a signed distance field (palm centre 0,0, fingers up) */
+const segD=(px,py,ax,ay,bx,by)=>{const dx=bx-ax,dy=by-ay,h=clamp(((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy),0,1);return [Math.hypot(px-ax-dx*h,py-ay-dy*h),h]};
+const fingers=[[-26,-30,-32,-70,-38,-101,9],[-8,-34,-9,-80,-10,-115,9.6],[11,-32,16,-75,20,-105,9],[29,-24,38,-56,44,-81,7.6],[-36,16,-58,-8,-73,-33,10.5]];
+function fingerD(px,py,f){const [a]=segD(px,py,f[0],f[1],f[2],f[3]),[b,h]=segD(px,py,f[2],f[3],f[4],f[5]);return Math.min(a-f[6],b-f[6]*(1-.14*h))}
+function smin(a,b,k){const h=clamp(.5+.5*(b-a)/k,0,1);return lerp(b,a,h)-k*h*(1-h)}
+function handSDF(x,y){
+  const qx=Math.abs(x)-40+24,qy=Math.abs(y-8)-44+24,palm=Math.hypot(Math.max(qx,0),Math.max(qy,0))+Math.min(Math.max(qx,qy),0)-24;
+  let fd=1e9;for(const f of fingers)fd=Math.min(fd,fingerD(x,y,f));
+  const [w]=segD(x,y,0,40,0,200),arm=w-(34-(y-40)*.04);
+  return smin(smin(palm,fd,8),arm,10)}
+function samplePoints(){const pts=[],st=1.85;
+  for(let y=-126;y<200;y+=st)for(let x=-92;x<62;x+=st){const px=x+(Math.random()-.5)*st,py=y+(Math.random()-.5)*st,d=handSDF(px,py);
+    if(d>5)continue;let k=d>0?.03:d>-2.2?.92:.2,fade=1;
+    if(py>52){fade=clamp(1-(py-52)/148,0,1);k*=fade*fade}
+    if(Math.random()<k)pts.push([px,py,d,fade])}
+  return pts}
+const base=samplePoints();
+function build(keep,tset){return base.filter(()=>Math.random()<keep).map((p,i)=>{const [lx,ly,d,fade]=p,edge=d>-2.6,big=Math.random()<.14;
+  const band=clamp(Math.floor((ly+126)/(326/4)+(Math.random()-.5)),0,3);
+  return{lx,ly,lz:(Math.random()-.5)*2*clamp((-d+3)/20,.08,1),ox:0,oy:0,vx:0,vy:0,kr:0,dl:Math.random()*.9,lag:.04+Math.random()*.3,
+    r:big?1.5+Math.random()*.9:.55+Math.random()*.5,a:(d>0?.35:edge?1:.5)*(.35+.65*fade),ph:Math.random()*T,sp:.5+Math.random()*1.4,s:tset[band]}})}
+const H2={kl:{m:1,sc:1,glow:tint.kl[2],pts:build(1,tint.kl)},cyn:{m:-1,sc:.7,glow:tint.cyn[2],pts:build(.82,tint.cyn)}};
+const dust=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),z:Math.random(),ph:Math.random()*T,sp:.2+Math.random()*.6}));
+let sparks=[],flash=[];
+
+let W=0,H=0,S=1,dpr=1;
+function size(){const r=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);g.setTransform(dpr,0,0,dpr,0,0);S=Math.min(W/300,H/540)}
+const ro=new ResizeObserver(size);ro.observe(cv);size();
+/* scatter start */
+for(const k in H2)for(const p of H2[k].pts){const a=Math.random()*T,rr=(.25+Math.random()*.75)*Math.max(W,H)*.55;p.ox=Math.cos(a)*rr;p.oy=Math.sin(a)*rr}
+
+/* clap timeline */
+const HIT=460,END=1350,SPR=110;
+function poseSet(){const x0=W*.5,yi=H*.4;return{
+  kl:{R:[x0-Math.min(W*.19,110*S),H*.45,.26],A:[x0-Math.min(W*.25,138*S),H*.48,.02],I:[x0-43*S,yi,.1],B:[x0-48*S,yi+2*S,.12]},
+  cyn:{R:[x0+Math.min(W*.22,96*S),H*.5,-.26],A:[x0+Math.min(W*.28,120*S),H*.53,-.02],I:[x0+30*S,yi+5*S,-.1],B:[x0+34*S,yi+6*S,-.12]}}}
+const mix=(a,b,t)=>[lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)];
+let clapT=-1e9,hitDone=true,perfect=false;
+const lift={kl:0,cyn:0},liftT={kl:0,cyn:0},par={x:0,tx:0};
+function pose(k,t,now){const P=poseSet()[k],e=t;let q;
+  if(e<0||e>=END)q=P.R;else if(e<280)q=mix(P.R,P.A,ease.ioC(e/280));else if(e<HIT)q=mix(P.A,P.I,ease.inQ((e-280)/(HIT-280)));
+  else if(e<HIT+110)q=mix(P.I,P.B,ease.outC((e-HIT)/110));else q=mix(P.B,P.R,ease.ioC((e-HIT-110)/(END-HIT-110)));
+  const ph=k==='kl'?0:2.2,amb=calm?0:1;
+  return{x:q[0],y:q[1]+amb*5*S*Math.sin(now/1150+ph)-lift[k]*H*.045,rot:q[2]+amb*.025*Math.sin(now/1700+ph)+(k==='kl'?-1:1)*lift[k]*.07,yaw:amb*(.22*Math.sin(now/2900+ph)+par.x*.25)}}
+
+let last=0,start=-1;
+function step(now){
+  if(start<0){start=now;last=now}
+  const dt=clamp((now-last)/1000,0,1/30);last=now;const t=now-clapT,life=(now-start)/1000;
+  for(const k in lift)lift[k]+=(liftT[k]-lift[k])*(1-Math.exp(-dt*14));
+  par.x+=(par.tx-par.x)*(1-Math.exp(-dt*3));
+  if(!hitDone&&t>=HIT){hitDone=true;onHit(now)}
+  g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter';
+  for(const d of dust){const tw=.5+.5*Math.sin(now/1000*d.sp+d.ph),sz=(1.2+d.z*3.2)*S;g.globalAlpha=(.05+.18*d.z)*tw;
+    const yy=((d.y-now/90000*(.3+d.z))%1+1)%1;g.drawImage(tint.dust,d.x*W-sz*3,yy*H-sz*3,sz*6,sz*6)}
+  for(const k in H2){const h=H2[k],q=pose(k,t,now),co=Math.cos(q.rot),si=Math.sin(q.rot),cy=Math.cos(q.yaw),sy=Math.sin(q.yaw),sc=S*h.sc;
+    {const r=150*sc,gx=q.x+30*sc*si,gy=q.y-30*sc*co;g.globalAlpha=.2*Math.min(1,life/2.5);g.drawImage(h.glow,gx-r,gy-r,r*2,r*2)}
+    for(const p of h.pts){
+      const lx=p.lx*h.m,lz=p.lz*22,x3=lx*cy+lz*sy,z3=-lx*sy+lz*cy,f=520/(520+z3*sc),
+        tx=q.x+(x3*co-p.ly*si)*sc*f,ty=q.y+(x3*si+p.ly*co)*sc*f;
+      if(p.px!==undefined){p.ox-=(tx-p.px)*p.lag;p.oy-=(ty-p.py)*p.lag}
+      p.px=tx;p.py=ty;
+      if(p.kr<1)p.kr=Math.min(1,p.kr+dt*(life<p.dl?0:(life<3?.5:1.4)));
+      const kx=SPR*p.kr*p.kr+1.5,c=2*Math.sqrt(kx);
+      p.vx+=(-p.ox*kx-p.vx*c)*dt;p.vy+=(-p.oy*kx-p.vy*c)*dt;p.ox+=p.vx*dt;p.oy+=p.vy*dt;
+      const x=tx+p.ox,y=ty+p.oy;
+      const tw=calm?1:.72+.28*Math.sin(now/1000*p.sp*2+p.ph),dep=clamp(1-z3/60,.6,1.25),sz=p.r*6.4*sc*dep;
+      g.globalAlpha=clamp(p.a*tw*dep*(.2+.8*p.kr),0,1);g.drawImage(p.s,x-sz/2,y-sz/2,sz,sz)}}
+  sparks=sparks.filter(s=>(s.l-=dt*s.d)>0);
+  for(const s of sparks){s.vx*=Math.exp(-dt*2.2);s.vy=s.vy*Math.exp(-dt*2.2)+dt*22;s.x+=s.vx*dt;s.y+=s.vy*dt;const sz=s.r*7*S,a=s.l*s.l;g.globalAlpha=a;g.drawImage(s.s,s.x-sz/2,s.y-sz/2,sz,sz)}
+  flash=flash.filter(f=>now-f.t<1100);
+  for(const f of flash){const u=(now-f.t)/1100,rad=(30+ease.outE(u)*(f.big?190:140))*S,bl=g.createRadialGradient(f.x,f.y,0,f.x,f.y,rad);
+    bl.addColorStop(0,`rgba(255,236,214,${.32*(1-u)**2})`);bl.addColorStop(1,'rgba(255,200,220,0)');g.globalAlpha=1;g.fillStyle=bl;g.fillRect(f.x-rad,f.y-rad,rad*2,rad*2);
+    g.globalCompositeOperation='source-over';g.globalAlpha=.5*(1-u)**1.5;g.strokeStyle='#ffe6cc';g.lineWidth=1;g.beginPath();g.arc(f.x,f.y,rad*.92,0,T);g.stroke();g.globalCompositeOperation='lighter'}
+  if(duo){g.globalCompositeOperation='source-over';g.globalAlpha=1;g.fillStyle='rgba(255,255,255,.035)';if(ready.l)g.fillRect(0,0,W/2,H);if(ready.r)g.fillRect(W/2,0,W/2,H);
+    g.strokeStyle='rgba(244,239,233,.12)';g.lineWidth=1;g.beginPath();g.moveTo(W/2,H*.16);g.lineTo(W/2,H*.7);g.stroke()}
+  g.globalAlpha=1;
+  requestAnimationFrame(step)}
+requestAnimationFrame(step);
+
+let st={count:0,best:0},combo=0,lastAt=0,sound=false,duo=false,ready={l:0,r:0},ac=null;
+function onHit(now){
+  const P=poseSet(),cxp=(P.kl.I[0]+40*S+P.cyn.I[0]-28*S)/2,cyp=H*.4-8*S,tt=Date.now();
+  combo=tt-lastAt<1800?combo+1:1;lastAt=tt;st.count++;if(combo>st.best)st.best=combo;show();save();
+  const big=st.count%55===0,rad=64*S,pw=(big?1.6:perfect?1.3:1)*(calm?0:1);
+  for(const k in H2)for(const p of H2[k].pts){const dx=p.px+p.ox-cxp,dy=p.py+p.oy-cyp,d=Math.hypot(dx,dy);
+    if(d<rad){const f=(1-d/rad)**1.5*pw*260*S;p.vx+=dx/(d||1)*f+(Math.random()-.5)*40*S;p.vy+=dy/(d||1)*f-Math.random()*50*S;p.kr=Math.min(p.kr,.3+d/rad*.45)}}
+  if(!calm){const n=big?240:perfect?170:110;for(let i=0;i<n;i++){const a=Math.random()*T,v=(90+Math.random()*(big?760:540))*S;
+    {const rr=Math.random()*10*S;sparks.push({x:cxp+Math.cos(a)*rr,y:cyp+Math.sin(a)*rr,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40*S,r:Math.random()<.2?1.3+Math.random()*.8:.5+Math.random()*.6,l:1,d:.6+Math.random()*.8,s:tint.spark[i%3]})}}}
+  flash.push({x:cxp,y:cyp,t:now,big});
+  hiEl.textContent=big?'55':perfect?'完美擊掌':combo>2?combo+' 連擊':'High 5';hiEl.style.top=(cyp-150*S)+'px';
+  hiEl.classList.remove('on');void hiEl.offsetWidth;hiEl.classList.add('on');
+  chime(big||perfect);try{navigator.vibrate&&navigator.vibrate(18)}catch(e){}
+  msg.textContent=lines[st.count]||(big?'又一個 55':'');
+}
+const lines={5:'第 5 下，手熱起來了',10:'10 下，十根手指都到齊',20:'20 下，越拍越有默契',55:'55 下，kl55cyn 超級擊掌',100:'100 下，擊掌大師',555:'555 下，你們是傳說'};
+function clap(pf){const now=performance.now();if(now-clapT<HIT+160)return;perfect=pf;clapT=now;hitDone=false}
+function load(d){if(d&&typeof d.count==='number')st={count:d.count|0,best:d.best|0};else{try{const s=JSON.parse(localStorage.getItem('kl55cyn')||'{}');st={count:s.count|0,best:s.best|0}}catch(e){}}show()}
+function save(){try{localStorage.setItem('kl55cyn',JSON.stringify(st))}catch(e){}}
+function show(){$('cnt').textContent=String(st.count).padStart(2,'0');$('best').textContent=st.best}
+function chime(big){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;
+  const len=ac.sampleRate*.1|0,b=ac.createBuffer(1,len,ac.sampleRate),dd=b.getChannelData(0);for(let i=0;i<len;i++)dd[i]=(Math.random()*2-1)*(1-i/len)**6;
+  const n=ac.createBufferSource(),lp=ac.createBiquadFilter(),ng=ac.createGain();n.buffer=b;lp.type='lowpass';lp.frequency.value=2400;ng.gain.value=.45;n.connect(lp).connect(ng).connect(ac.destination);n.start(t);
+  (big?[659,988,1319,1976]:[1319,1976]).forEach((f,i)=>{const o=ac.createOscillator(),q=ac.createGain(),s=t+.015+i*.07;o.type='sine';o.frequency.value=f;q.gain.setValueAtTime(0,s);q.gain.linearRampToValueAtTime(.05,s+.015);q.gain.exponentialRampToValueAtTime(.0005,s+1.6);o.connect(q).connect(ac.destination);o.start(s);o.stop(s+1.7)})}catch(e){}}
+function duoTap(side){const t=Date.now(),o=side==='l'?'r':'l',k=side==='l'?'kl':'cyn';ready[side]=t;liftT[k]=1;
+  if(t-ready[o]<1000){ready={l:0,r:0};liftT.kl=liftT.cyn=0;clap(true);return}
+  setTimeout(()=>{if(ready[side]===t){ready[side]=0;liftT[k]=0;msg.textContent='對方沒跟上，再試一次'}},1000)}
+stage.addEventListener('pointerdown',e=>{if(!duo){clap(false);return}const r=stage.getBoundingClientRect();duoTap(e.clientX-r.left<r.width/2?'l':'r')});
+stage.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){const r=stage.getBoundingClientRect();par.tx=((e.clientX-r.left)/r.width-.5)*2}});
+stage.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();clap(false)}});
+$('snd').addEventListener('click',e=>{sound=!sound;e.currentTarget.setAttribute('aria-pressed',sound);if(sound)chime(false)});
+$('duo').addEventListener('click',e=>{duo=!duo;ready={l:0,r:0};liftT.kl=liftT.cyn=0;e.currentTarget.setAttribute('aria-pressed',duo);msg.textContent=duo?'左邊 KL、右邊 CYN，一秒內一起點':''});
+const hh=window.claude?.hot;hh?.snapshot(()=>st);hh?.ready?hh.ready(load):load(hh?.data);
+window.__kl={clap,H2,poseSet};
+}
+</script>
+</body>
+</html>
